@@ -1,0 +1,130 @@
+*{
+    padding: 0;
+    margin: 0;
+
+    font-family:'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+    
+}
+
+html {
+    overflow-x: hidden;
+}
+
+body {
+    background: #000000;
+    background: linear-gradient(90deg, rgba(0, 0, 0, 1) 0%, rgb(150, 0, 0) 50%, rgba(0, 0, 0, 1) 100%);
+    margin: 0;
+    height: 100vh;
+    width: 100vw;
+    overflow: hidden; 
+    
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    
+  
+    opacity: 0;
+    transition: opacity 0.6s ease-out;
+}
+
+body.loaded {
+    opacity: 1;
+}
+
+
+.container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+    
+    
+    transform: translateY(15px);
+    transition: transform 0.6s ease-out;
+}
+
+body.loaded .container {
+    transform: translateY(0);
+}
+.card{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background-color: rgba(240, 248, 255, 0.062);
+    border-radius: 15px;
+    padding: 40px;
+
+    box-shadow: rgb(0, 17, 2) 10px 10px 40px;
+
+    animation: flutuar 7s ease-in-out infinite;
+
+    width: 70rem;
+    margin-top: 10rem;
+}
+
+h1{
+   font-size: 120px;
+   color:rgb(255, 255, 255);
+   letter-spacing: 13px;
+}
+
+
+a{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background-color: rgb(255, 255, 255);
+    border-radius: 20px;
+
+    width: 20rem;
+    height: 12vh;
+
+    margin-top: 18rem;
+
+    font-size: 50px;
+    text-decoration: none;
+    color: rgb(0, 117, 29);
+
+    transition: all ease-in-out 0.3s;
+
+    letter-spacing: 4px;
+    
+}
+
+a:hover{
+    box-shadow: rgb(0, 122, 0) 0px 0px 60px 10px;
+    transform: translateY(-4px);
+}
+
+
+
+/* animacao */
+
+@keyframes flutuar {
+    0% {
+        transform: translateY(0); /* Posição original */
+    }
+
+
+    50% {
+        transform: translateY(60px); /* Sobe 20 pixels */
+    }
+
+    100% {
+        transform: translateY(0); /* Volta para a posição original */
+    }
+}
+
+@keyframes fadeInPage {
+    from {
+        opacity: 0;
+        filter: blur(5px); /* Adiciona um charme extra com desfoque */
+    }
+    to {
+        opacity: 1;
+        filter: blur(0);
+    }
+}

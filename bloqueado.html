@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Banheiro | SENAI</title>
+    <link rel="stylesheet" href="bloqueado.css">
+</head>
+
+<body>
+    <div class="card">
+        <h1>BLOQUEADO</h1>
+    </div>
+
+
+    <a href="liberado.html">LIBERAR</a>
+
+
+</body>
+<script>
+    window.addEventListener('DOMContentLoaded', () => {
+    // Adiciona a classe que dispara a animação de entrada
+    document.body.classList.add('loaded');
+
+    // Mantém a lógica de saída que vimos antes
+    const links = document.querySelectorAll('a');
+    links.forEach(link => {
+        link.addEventListener('click', e => {
+            if (link.hostname === window.location.hostname) {
+                e.preventDefault();
+                document.body.classList.remove('loaded'); // Faz o fade-out
+                setTimeout(() => {
+                    window.location.href = link.href;
+                }, 600);
+            }
+        });
+    });
+});
+</script>
+
+</html>
